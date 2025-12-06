@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- Blank favicon to override cached one -->
+<link rel="icon" href="data:," />
+
+</head>
+<style>
+.form-container {
+  max-width: 400px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.form-container h2 {
+  margin-bottom: 20px;
+  color: #075e54;
+  font-size: 22px;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.form-group textarea {
+  width: 95%;              
+  margin: 0 auto; 
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s ease-in-out;
+}
+
+.form-group textarea:focus {
+  border-color: #25d366;  
+}
+
+.btn {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn:hover {
+  background: #20b955;
+}
+</style>
+
+<body>
+  <div class="form-container">
+    <h2> Edit your Chat<%= chat._id %></h2>
+    <form method="post" action="/chats/<%= chat._id %>?_method=PUT">
+      
+     <p> This chat was sent from <b><%= chat.from %></b> to <b><%= chat.to %></b></p>
+   
+
+      <div class="form-group">
+        <label for="msg">Message:</label>
+        <textarea id="msg" name="msg" rows="5" cols="20"><% chat.msg %></textarea>
+      </div>
+
+      <button type="submit" class="btn">Edit</button>
+    </form>
+  </div>
+</body>
+</html>

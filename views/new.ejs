@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- Blank favicon to override cached one -->
+<link rel="icon" href="data:," />
+
+</head>
+<style>
+    
+.form-container {
+  max-width: 400px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.form-container h2 {
+  margin-bottom: 20px;
+  color: #075e54;
+  font-size: 22px;
+}
+
+
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 95%;              
+  margin: 0 auto; 
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s ease-in-out;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #25d366;  
+}
+
+
+.btn {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn:hover {
+  background: #20b955;
+}
+
+
+</style>
+<body>
+  <div class="form-container">
+    <h2>Add a New Chat</h2>
+    <form method="post" action="/chats">
+      
+      <div class="form-group">
+        <label for="from">From:</label>
+        <input type="text" id="from" name="from" required placeholder="who are you">
+      </div>
+
+      <div class="form-group">
+        <label for="to">To:</label>
+        <input type="text" id="to" name="to" required placeholder="Receiver">
+      </div>
+
+      <div class="form-group">
+        <label for="msg">Message:</label>
+        <textarea id="msg" name="msg" rows="4" placeholder="Type Message"></textarea>
+      </div>
+
+      <button type="submit" class="btn">Send Chat</button>
+    </form>
+  </div>
+</body>
+</html>
